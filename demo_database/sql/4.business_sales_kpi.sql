@@ -130,14 +130,23 @@ ORDER BY SalesDate;
 
 
 -- ============================================================
--- 10. YEARLY SALES TREND
+-- 10. WEEKLY SALES TREND
 -- ============================================================
 
-SELECT   YEAR([order_datetime]) AS [YEAR],
-         COUNT([order_id]) AS [Total_Sales],
-         SUM([total_amount]) AS [Total_Revenue]
-FROM     [RetailStoreDB].[dbo].[DemoSales]
-GROUP BY YEAR([order_datetime]);
+SELECT
+    DATEPART(YEAR, order_datetime) AS sales_year,
+    DATEPART(WEEK, order_datetime) AS sales_week,
+    MIN(CAST(order_datetime AS DATE)) AS week_start_date,
+    COUNT(order_id) AS total_orders,
+    SUM(total_amount) AS total_revenue
+FROM dbo.DemoSales
+WHERE order_status = 'Completed'
+GROUP BY
+    DATEPART(YEAR, order_datetime),
+    DATEPART(WEEK, order_datetime)
+ORDER BY
+    sales_year,
+    sales_week;
 
 
 -- ============================================================
@@ -152,9 +161,19 @@ FROM     [RetailStoreDB].[dbo].[DemoSales]
 GROUP BY YEAR([order_datetime]), MONTH([order_datetime]), DATENAME(MONTH, [order_datetime])
 ORDER BY MONTH([order_datetime]);
 
+-- ============================================================
+-- 12. YEARLY SALES TREND
+-- ============================================================
+
+SELECT   YEAR([order_datetime]) AS [YEAR],
+         COUNT([order_id]) AS [Total_Sales],
+         SUM([total_amount]) AS [Total_Revenue]
+FROM     [RetailStoreDB].[dbo].[DemoSales]
+GROUP BY YEAR([order_datetime]);
+
 
 -- ============================================================
--- 12. SALES KPI SUMMARY WITH DATE AND STORE FILTERS
+-- 13. SALES KPI SUMMARY WITH DATE AND STORE FILTERS
 -- ============================================================
 
 DECLARE @StartDate DATE = '2025-01-01';
@@ -176,7 +195,7 @@ WHERE s.order_status = 'Completed'
 
 
 -- ============================================================
--- 13. DAILY SALES WITH DATE AND STORE FILTERS
+-- 14. DAILY SALES WITH DATE AND STORE FILTERS
 -- ============================================================
 
 SELECT
@@ -204,7 +223,7 @@ ORDER BY
 
 
 -- ============================================================
--- 14. SALES BY STORE AND CATEGORY WITH DATE FILTERS
+-- 15. SALES BY STORE AND CATEGORY WITH DATE FILTERS
 -- ============================================================
 
 SELECT
