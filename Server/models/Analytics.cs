@@ -74,17 +74,26 @@ public class DailySalesTrend
     public double AverageBasketValue { get; set; }
 }
 
-public class YearlySalesTrend
+public class WeeklySalesTrend
 {
-    public int YEAR { get; set; }
-    public int Total_Sales { get; set; }
-    public double Total_Revenue { get; set; }
+    public int SalesYear { get; set; }
+    public int SalesWeek { get; set; }
+    public DateTime WeekStartDate { get; set; }
+    public int TotalOrders { get; set; }
+    public double TotalRevenue { get; set; }
 }
 
 public class MonthlySalesTrend
 {
     public int YEAR { get; set; }
     public string MONTH { get; set; } = null!;
+    public int Total_Sales { get; set; }
+    public double Total_Revenue { get; set; }
+}
+
+public class YearlySalesTrend
+{
+    public int YEAR { get; set; }
     public int Total_Sales { get; set; }
     public double Total_Revenue { get; set; }
 }

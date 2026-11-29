@@ -159,6 +159,13 @@ public static class AnalyticsRoute
             return Results.Ok(result);
         });
 
+        group.MapGet("/weekly-trend", async (IAnalyticsService service) =>
+        {
+            var result = await service.GetWeeklylSalesTrendAsync();
+            logger.Info("Retrieved weekly sales trend successfully.");
+            return Results.Ok(result);
+        });
+
         group.MapGet("/monthly-trend", async (IAnalyticsService service) =>
         {
             return Results.Ok(await service.GetMonthlySalesTrendAsync());
