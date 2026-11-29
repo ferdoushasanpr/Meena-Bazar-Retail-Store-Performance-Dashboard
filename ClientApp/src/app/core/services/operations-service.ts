@@ -8,13 +8,14 @@ import { Product, ProductDataResponse } from '../models/product';
 import { Order, OrderDataResponse } from '../models/order';
 import { UserData, UserDataResponse } from '../models/user';
 import { NotificationData, NotificationResponse } from '../models/notification';
+import { environment } from '../../../environments/environment.development';
 
 @Injectable({
     providedIn: "root"
 })
 export class OperationsService {
     private http = inject(HttpClient);
-    private readonly apiUrlBase = 'http://localhost:5253';
+    private readonly apiUrlBase = environment.baseApiUrl;
 
     // Customer Operations
     addCustomerData(customer: Customer): Observable<Customer> {
