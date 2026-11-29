@@ -105,3 +105,37 @@ CREATE TABLE [dbo].[DemoTransactions]
         FOREIGN KEY ([order_id])
         REFERENCES [dbo].[DemoSales] ([order_id])
 );
+
+
+-- =============================================
+-- 6. Create DemoUsers Table
+-- =============================================
+CREATE TABLE [dbo].[DemoUsers](
+	[user_id] [nvarchar](50) NOT NULL,
+	[user_name] [nvarchar](50) NOT NULL,
+	[user_email] [nvarchar](50) NOT NULL,
+	[user_password_hash] [nvarchar](256) NOT NULL,
+	[user_role] [nvarchar](50) NOT NULL,
+	[user_signup] [datetime] NOT NULL,
+	[user_last_active_at] [datetime] NOT NULL,
+	[user_last_login_at] [datetime] NOT NULL,
+
+    CONSTRAINT [PK_DemoUsers]
+        PRIMARY KEY CLUSTERED ([user_id] ASC)
+);
+
+
+-- =============================================
+-- 7. Create DemoNotifications Table
+-- =============================================
+CREATE TABLE [dbo].[DemoNotifications](
+	[notification_id] [nvarchar](50) NOT NULL,
+	[user_id] [nvarchar](50) NOT NULL,
+	[message] [nvarchar](50) NOT NULL,
+	[isRead] [int] NOT NULL,
+	[createdAt] [datetime] NOT NULL,
+
+    CONSTRAINT [FK_DemoNotifications_DemoUsers]
+        FOREIGN KEY ([user_id])
+        REFERENCES [dbo].[DemoUsers] ([user_id])
+)
