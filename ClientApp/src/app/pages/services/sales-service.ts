@@ -12,13 +12,6 @@ export class SalesService {
     private businessKpiService = inject(AnalyticsService);
     private operationsService = inject(OperationsService);
 
-    entityCountData = signal<EntityCountData>({
-        numberOfCustomer: 0,
-        numberOfOrder: 0,
-        numberOfProduct: 0,
-        numberOfStore: 0,
-    })
-
     // Loading States
     entityCountLoading = signal<boolean>(false);
     salesKpiLoading = signal<boolean>(false);
