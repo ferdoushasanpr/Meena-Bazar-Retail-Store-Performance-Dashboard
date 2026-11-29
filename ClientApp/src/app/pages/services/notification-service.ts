@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { OperationsService } from '../../core/services/operations-service';
 import { NotificationData, NotificationResponse } from '../../core/models/notification';
 import { HubConnection, HubConnectionBuilder, LogLevel } from '@microsoft/signalr';
+import { environment } from '../../../environments/environment.development';
 
 @Injectable({
     providedIn: 'root'
@@ -41,7 +42,7 @@ export class NotificationService {
         }
 
         this.hubConnection = new HubConnectionBuilder()
-            .withUrl('http://localhost:5253/hubs/notifications')
+            .withUrl(`${environment.baseApiUrl}/hubs/notifications`)
             .withAutomaticReconnect()
             .configureLogging(LogLevel.Information)
             .build();
