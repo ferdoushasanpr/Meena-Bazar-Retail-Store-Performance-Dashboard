@@ -74,29 +74,7 @@ New user accounts are created with the `user` role. Admin-only UI features (the 
 
 ## Architecture
 
-```text
-Browser
-  │
-  │  Angular 22 SPA at http://localhost:4200
-  │  HTTP requests + "Authorization: Bearer <JWT>"
-  ▼
-ASP.NET Core minimal API at http://localhost:5253
-  │
-  ├── Endpoint groups (Server/routes)
-  │     /auth, /analytics, /customers, /products, /stores,
-  │     /sales, /transactions, /users, /notifications
-  │
-  ├── Service interfaces (Server/interfaces)
-  ├── Business services (Server/services)
-  ├── EF Core DbContext (Server/data)
-  │
-  ├── JWT authentication + role checks
-  ├── CORS policy for http://localhost:4200
-  └── SignalR hub at /hubs/notifications
-  │
-  ▼
-SQL Server database RetailStoreDB
-```
+![Project Architecture](project-architecture.png)
 
 **Backend flow.** Each file in `Server/routes` maps an endpoint group. Endpoints call a service through an interface (for example `IAnalyticsService`), and the service uses `ApplicationDbContext` to query or update SQL Server. Paginated list endpoints return a shared `PaginatedResponse<T>` shape. Most endpoint groups call `RequireAuthorization()`, so they require a valid JWT.
 
@@ -124,6 +102,9 @@ SQL Server database RetailStoreDB
 │   │   │   ├── app.config.ts          Application providers
 │   │   │   ├── app.routes.ts          Route definitions
 │   │   │   └── app.ts                 Root component
+│   │   ├── environments/
+│   │   │   ├── environment.development.ts
+│   │   │   └── environment.ts
 │   │   ├── index.html
 │   │   ├── main.ts
 │   │   └── styles.css
@@ -193,7 +174,7 @@ The API expects a SQL Server database with the following tables.
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/ferdoushasanpr/Meena-Bazar-Retail-Store-Performance-Dashboard.git
 cd Meena-Bazar-Retail-Store-Performance-Dashboard
 ```
 
@@ -241,16 +222,13 @@ The main settings are in [`Server/appsettings.json`](Server/appsettings.json). `
 
 ### Frontend settings
 
-The Angular app has no `.env` file or `environment.ts`. The API URLs are hard-coded in these files:
+The Angular app has `environment.ts`. The API URLs are hard-coded in the file:
 
 | File | Value |
 |---|---|
-| [`ClientApp/src/app/auth/services/auth-service.ts`](ClientApp/src/app/auth/services/auth-service.ts) | `http://localhost:5253/auth` |
-| [`ClientApp/src/app/core/services/analytics-service.ts`](ClientApp/src/app/core/services/analytics-service.ts) | `http://localhost:5253/analytics` |
-| [`ClientApp/src/app/core/services/operations-service.ts`](ClientApp/src/app/core/services/operations-service.ts) | `http://localhost:5253` |
-| [`ClientApp/src/app/pages/services/notification-service.ts`](ClientApp/src/app/pages/services/notification-service.ts) | `http://localhost:5253/hubs/notifications` |
+| [`ClientApp/src/environments/environment.development.ts`](ClientApp/src/environments/environment.development.ts) | `http://localhost:5253` |
 
-If you change the API port, update all four files. Also add the frontend origin to the CORS policy in [`Server/Program.cs`](Server/Program.cs). The current policy allows only `http://localhost:4200`.
+If you change the API port, update the file. Also add the frontend origin to the CORS policy in [`Server/Program.cs`](Server/Program.cs). The current policy allows only `http://localhost:4200`.
 
 ## How to Run
 
