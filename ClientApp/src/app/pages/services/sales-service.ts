@@ -1,7 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { AnalyticsService } from '../../core/services/analytics-service';
 import { OperationsService } from '../../core/services/operations-service';
-import { BrandSalesData, DailySalesData, DailyStoreSalesData, EntityCountData, MonthlySalesData, ProductSalesResponse, SalesCategoryData, SalesData, StoreCategorySalesData, StoreCategorySalesResponse, StoreProductSalesResponse, StoreSalesData, YearlySalesData } from '../../core/models/sales';
+import { BrandSalesData, DailySalesData, DailyStoreSalesData, EntityCountData, MonthlySalesData, ProductSalesResponse, SalesCategoryData, SalesData, StoreCategorySalesData, StoreCategorySalesResponse, StoreProductSalesResponse, StoreSalesData, WeeklySalesData, YearlySalesData } from '../../core/models/sales';
 import { StoreData } from '../../core/models/store';
 
 @Injectable({
@@ -17,6 +17,7 @@ export class SalesService {
     salesKpiLoading = signal<boolean>(false);
     salesCategoryLoading = signal<boolean>(false);
     dailySalesLoading = signal<boolean>(false);
+    weeklySalesLoading = signal<boolean>(false);
     monthlySalesLoading = signal<boolean>(false);
     yearlySalesLoading = signal<boolean>(false);
     brandSalesLoading = signal<boolean>(false);
@@ -32,6 +33,7 @@ export class SalesService {
     salesKpiError = signal<string | null>(null);
     salesCategoryError = signal<string | null>(null);
     dailySalesError = signal<string | null>(null);
+    weeklySalesError = signal<string | null>(null);
     monthlySalesError = signal<string | null>(null);
     yearlySalesError = signal<string | null>(null);
     brandSalesError = signal<string | null>(null);
@@ -90,6 +92,7 @@ export class SalesService {
 
     salesCategoryData = signal<SalesCategoryData[]>([]);
     dailySalesData = signal<DailySalesData[]>([]);
+    weeklySalesData = signal<WeeklySalesData[]>([]);
     monthlySalesData = signal<MonthlySalesData[]>([]);
     yearlySalesData = signal<YearlySalesData[]>([]);
     brandSalesData = signal<BrandSalesData[]>([]);
@@ -157,6 +160,23 @@ export class SalesService {
                     'Unable to load data. Please try again.'
                 );
                 this.dailySalesLoading.set(false);
+            }
+        });
+    }
+
+    loadWeeklySalesData(): void {
+        this.weeklySalesLoading.set(true);
+        this.weeklySalesError.set(null);
+        this.businessKpiService.getWeeklySalesData().subscribe({
+            next: (response) => {
+                this.weeklySalesData.set(response);
+                this.weeklySalesLoading.set(false);
+            },
+            error: (error) => {
+                this.weeklySalesError.set(
+                    'Unable to load data. Please try again.'
+                );
+                this.weeklySalesLoading.set(false);
             }
         });
     }

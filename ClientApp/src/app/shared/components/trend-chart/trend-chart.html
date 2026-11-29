@@ -25,6 +25,11 @@
                     Daily
                 </button>
 
+                <button type="button" class="toggle-btn" [class.active]="selectedViewMode === 'Weekly'"
+                    (click)="setViewMode('Weekly')">
+                    Weekly
+                </button>
+
                 <button type="button" class="toggle-btn" [class.active]="selectedViewMode === 'Monthly'"
                     (click)="setViewMode('Monthly')">
                     Monthly
