@@ -3,6 +3,7 @@ import { AuthData, AuthResponse, LoginRequest, RegisterRequest } from '../models
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { UserService } from '../../pages/services/user-service';
+import { environment } from '../../../environments/environment.development';
 
 @Injectable({
     providedIn: 'root'
@@ -12,7 +13,7 @@ export class AuthService {
     private http = inject(HttpClient);
     private router = inject(Router);
     private userService = inject(UserService);
-    private readonly apiUrlBase = 'http://localhost:5253/auth';
+    private readonly apiUrlBase = `${environment.baseApiUrl}/auth`;
 
     isSubmitting = signal<boolean>(false);
     authError = signal<string | null>(null);
