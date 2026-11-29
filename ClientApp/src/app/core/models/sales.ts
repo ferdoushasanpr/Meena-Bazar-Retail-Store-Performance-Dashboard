@@ -26,6 +26,14 @@ export interface DailySalesData {
     averageBasketValue: number
 }
 
+export interface WeeklySalesData {
+    salesYear: number,
+    salesWeek: number,
+    weekStartDate: string,
+    totalOrders: number,
+    totalRevenue: number
+}
+
 export interface MonthlySalesData {
     year: number,
     month: string,

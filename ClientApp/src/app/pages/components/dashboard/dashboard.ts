@@ -30,6 +30,7 @@ export class Dashboard implements OnInit {
   salesKpiLoading = this.salesService.salesKpiLoading;
   salesCategoryLoading = this.salesService.salesCategoryLoading;
   dailySalesLoading = this.salesService.dailySalesLoading;
+  weeklySalesLoading = this.salesService.weeklySalesLoading;
   monthlySalesLoading = this.salesService.monthlySalesLoading;
   yearlySalesLoading = this.salesService.yearlySalesLoading;
   brandSalesLoading = this.salesService.brandSalesLoading;
@@ -40,6 +41,7 @@ export class Dashboard implements OnInit {
   salesKpiError = this.salesService.salesKpiError;
   salesCategoryError = this.salesService.salesCategoryError;
   dailySalesError = this.salesService.dailySalesError;
+  weeklySalesError = this.salesService.weeklySalesError;
   monthlySalesError = this.salesService.monthlySalesError;
   yearlySalesError = this.salesService.yearlySalesError;
   brandSalesError = this.salesService.brandSalesError;
@@ -50,6 +52,7 @@ export class Dashboard implements OnInit {
   salesKpiData = this.salesService.salesKpiData;
   salesCategoryData = this.salesService.salesCategoryData;
   dailySalesData = this.salesService.dailySalesData;
+  weeklySalesData = this.salesService.weeklySalesData;
   monthlySalesData = this.salesService.monthlySalesData;
   yearlySalesData = this.salesService.yearlySalesData;
   productSalesData = this.salesService.productSalesData;
@@ -152,6 +155,7 @@ export class Dashboard implements OnInit {
     this.salesService.loadSalesKpiData();
     this.salesService.loadSalesCategoryData();
     this.salesService.loadDailySalesData();
+    this.salesService.loadWeeklySalesData();
     this.salesService.loadMonthlySalesData();
     this.salesService.loadYearlySalesData();
     this.salesService.loadProductSalesData();

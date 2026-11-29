@@ -8,6 +8,8 @@
             <p class="chart-subtitle">
                 {{ selectedViewMode === 'Daily'
                 ? 'Daily sales revenue over time'
+                : selectedViewMode === 'Weekly'
+                ? 'Weekly sales revenue over time'
                 : selectedViewMode === 'Monthly'
                 ? 'Monthly sales revenue over time'
                 : selectedViewMode === 'Yearly'
@@ -23,6 +25,11 @@
                 <button type="button" class="toggle-btn" [class.active]="selectedViewMode === 'Daily'"
                     (click)="setViewMode('Daily')">
                     Daily
+                </button>
+
+                <button type="button" class="toggle-btn" [class.active]="selectedViewMode === 'Weekly'"
+                    (click)="setViewMode('Weekly')">
+                    Weekly
                 </button>
 
                 <button type="button" class="toggle-btn" [class.active]="selectedViewMode === 'Monthly'"
@@ -49,6 +56,8 @@
         <div class="legend-info">
             {{ selectedViewMode === 'Daily'
             ? dailyData().length + ' days of sales data'
+            : selectedViewMode === 'Weekly'
+            ? dailyData().length + ' weeks of sales data'
             : selectedViewMode === 'Monthly'
             ? monthlyData().length + ' months of sales data'
             : selectedViewMode === 'Yearly'

@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 
 import { Chart, registerables } from 'chart.js';
-import { DailySalesData, DailyStoreSalesData, MonthlySalesData, YearlySalesData } from '../../../core/models/sales';
+import { DailySalesData, DailyStoreSalesData, MonthlySalesData, WeeklySalesData, YearlySalesData } from '../../../core/models/sales';
 
 Chart.register(...registerables);
 
@@ -25,13 +25,13 @@ export class TrendChart implements AfterViewInit, OnDestroy {
   trendChartCanvas!: ElementRef<HTMLCanvasElement>;
 
   dailyData = input<DailySalesData[]>([]);
+  weeklyData = input<WeeklySalesData[]>([]);
   monthlyData = input<MonthlySalesData[]>([]);
   yearlyData = input<YearlySalesData[]>([]); // Added yearly input
   dailyStoreData = input<DailyStoreSalesData[]>([]);
   showControls = input<boolean>(true);
 
-  // Updated type to include 'Yearly'
-  selectedViewMode: 'Daily' | 'Monthly' | 'Yearly' | 'StoreDaily' = 'Daily';
+  selectedViewMode: 'Daily' | 'Weekly' | 'Monthly' | 'Yearly' | 'StoreDaily' = 'Daily';
 
   private trendChart?: Chart;
   private viewInitialized = false;
@@ -49,8 +49,8 @@ export class TrendChart implements AfterViewInit, OnDestroy {
         this.selectedViewMode = 'StoreDaily';
       }
 
-      // Track dependencies including yearlyData
       this.dailyData();
+      this.weeklyData();
       this.monthlyData();
       this.yearlyData();
       this.dailyStoreData();
@@ -71,8 +71,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
     this.trendChart?.destroy();
   }
 
-  // Updated parameter type to allow 'Yearly'
-  setViewMode(mode: 'Daily' | 'Monthly' | 'Yearly'): void {
+  setViewMode(mode: 'Daily' | 'Weekly' | 'Monthly' | 'Yearly'): void {
     this.selectedViewMode = mode;
     this.updateTrendChart();
   }
@@ -151,6 +150,19 @@ export class TrendChart implements AfterViewInit, OnDestroy {
         tension: 0.3,
         pointRadius: 3
       }];
+    } else if (this.selectedViewMode === 'Weekly') {
+      const data = this.weeklyData();
+      labels = data.map(item => formatDate(item.weekStartDate));
+      datasets = [{
+        label: 'Weekly Sales',
+        data: data.map(item => item.totalRevenue),
+        borderColor: '#8b5cf6',
+        backgroundColor: 'rgba(139, 92, 246, 0.15)',
+        borderWidth: 2,
+        fill: true,
+        tension: 0.3,
+        pointRadius: 3
+      }];
     } else if (this.selectedViewMode === 'Monthly') {
       const data = this.monthlyData();
       const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -169,12 +181,11 @@ export class TrendChart implements AfterViewInit, OnDestroy {
         pointRadius: 3
       }];
     } else if (this.selectedViewMode === 'Yearly') {
-      // Added Yearly mapping configuration
       const data = this.yearlyData();
       labels = data.map(item => item.year.toString());
       datasets = [{
         label: 'Yearly Revenue',
-        data: data.map(item => item.total_Revenue), // Change to item.total_Sales if preferred
+        data: data.map(item => item.total_Revenue),
         borderColor: '#8b5cf6',
         backgroundColor: 'rgba(139, 92, 246, 0.15)',
         borderWidth: 2,

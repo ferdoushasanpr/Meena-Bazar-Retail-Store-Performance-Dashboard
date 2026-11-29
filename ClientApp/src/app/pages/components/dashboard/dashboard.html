@@ -4,15 +4,16 @@
         (exportReport)="exportConsolidatedReport()" (refreshPage)="onLoadComponent()">
     </app-page-header>
 
-    @if (entityCountError() || salesKpiError()) {
+    @if (entityCountError() || salesKpiError() || dailySalesError() || weeklySalesError() || monthlySalesError() ||
+    yearlySalesError()
+    || productSalesError() || salesCategoryError() || brandSalesError()) {
     <div class="loading-error-container">
         <app-error-display message="Unable to Load Data. Please Try Again." (onLoad)="onLoadComponent()" />
     </div>
     } @else {
     <!-- Metric Cards -->
     <section class="metrics-grid">
-        @if (entityCountLoading() || salesKpiLoading() || dailySalesError() || monthlySalesError() || yearlySalesError()
-        || productSalesError() || salesCategoryError() || brandSalesError()) {
+        @if (entityCountLoading() || salesKpiLoading()) {
         <div class="loading-error-container">
             <app-loading message="Fetching records..." />
         </div>
@@ -46,13 +47,13 @@
     <!-- Charts Section -->
     <section class="charts-section">
         <!-- Trend Chart -->
-        @if (dailySalesLoading() || monthlySalesLoading() || yearlySalesLoading()) {
+        @if (dailySalesLoading() || weeklySalesLoading() || monthlySalesLoading() || yearlySalesLoading()) {
         <div class="loading-error-container">
             <app-loading message="Fetching records..." />
         </div>
         } @else {
-        <app-trend-chart class="trend-chart" [dailyData]="dailySalesData()" [monthlyData]="monthlySalesData()"
-            [yearlyData]="yearlySalesData()">
+        <app-trend-chart class="trend-chart" [dailyData]="dailySalesData()" [weeklyData]="weeklySalesData()"
+            [monthlyData]="monthlySalesData()" [yearlyData]="yearlySalesData()">
         </app-trend-chart>
         }
 
