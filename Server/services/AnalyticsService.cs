@@ -472,6 +472,39 @@ public class AnalyticsService : IAnalyticsService
         }
     }
 
+    // Weekly sales trend
+    public async Task<IEnumerable<WeeklySalesTrend>> GetWeeklylSalesTrendAsync()
+    {
+        try
+        {
+            var result = await _context.Database
+                .SqlQuery<WeeklySalesTrend>($"""
+                SELECT
+                    YEAR(order_datetime) AS SalesYear,
+                    DATEPART(WEEK, order_datetime) AS SalesWeek,
+                    MIN(CAST(order_datetime AS DATE)) AS WeekStartDate,
+                    COUNT(order_id) AS TotalOrders,
+                    COALESCE(SUM(total_amount), 0) AS TotalRevenue
+                FROM dbo.DemoSales
+                WHERE order_status = 'Completed'
+                GROUP BY
+                    YEAR(order_datetime),
+                    DATEPART(WEEK, order_datetime)
+                ORDER BY
+                    SalesYear,
+                    SalesWeek
+                """)
+                .ToListAsync();
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            logger.Error(ex, "Failed to retrieve weekly sales trends.");
+            throw;
+        }
+    }
+
     // Monthly sales trend.
     public async Task<IEnumerable<MonthlySalesTrend>>
         GetMonthlySalesTrendAsync()

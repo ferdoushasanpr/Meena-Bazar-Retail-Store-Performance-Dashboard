@@ -25,8 +25,9 @@ public interface IAnalyticsService
         DateTime? endDate);
     Task<IEnumerable<BrandSalesPerformance>> GetBrandPerformanceAsync();
     Task<IEnumerable<DailySalesTrend>> GetDailySalesTrendAsync();
-    Task<IEnumerable<YearlySalesTrend>> GetYearlySalesTrendAsync();
+    Task<IEnumerable<WeeklySalesTrend>> GetWeeklylSalesTrendAsync();
     Task<IEnumerable<MonthlySalesTrend>> GetMonthlySalesTrendAsync();
+    Task<IEnumerable<YearlySalesTrend>> GetYearlySalesTrendAsync();
     Task<KpiSummary> GetFilteredKpiSummaryAsync(
         DateTime startDate,
         DateTime endDate,
