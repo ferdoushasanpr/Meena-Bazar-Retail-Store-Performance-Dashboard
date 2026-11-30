@@ -34,6 +34,13 @@ export class AuthService {
         }
 
         const parsedData: AuthData = JSON.parse(data)
+        const expireTime = new Date(parsedData.expiresAt).getTime();
+
+        if (isNaN(expireTime) || expireTime <= Date.now()) {
+            this.logout();
+            return false;
+        }
+
         this.authData.set(parsedData);
         this.userService.getUserById(parsedData.userId);
         return true;

@@ -13,5 +13,9 @@ import { AuthService } from './auth/services/auth-service';
 export class App {
   private authService = inject(AuthService);
 
+  constructor() {
+    this.authService.isAuth();
+  }
+
   showLayout = this.authService.authData;
 }
