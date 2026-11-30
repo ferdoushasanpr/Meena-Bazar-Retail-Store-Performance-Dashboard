@@ -174,6 +174,7 @@ export class Dashboard implements OnInit {
     const categories = this.salesCategoryData();
     const brands = this.brandSalesData();
     const daily = this.dailySalesData();
+    const weekly = this.weeklySalesData();
     const monthly = this.monthlySalesData();
     const yearly = this.yearlySalesData();
     const products = this.productSalesData();
@@ -211,6 +212,11 @@ export class Dashboard implements OnInit {
           title: 'DAILY SALES BREAKDOWN',
           data: daily,
           emptyMessage: 'No daily sales data available'
+        },
+        {
+          title: 'WEEKLY SALES BREAKDOWN',
+          data: weekly,
+          emptyMessage: 'No weekly sales data available'
         },
         {
           title: 'MONTHLY SALES BREAKDOWN',
