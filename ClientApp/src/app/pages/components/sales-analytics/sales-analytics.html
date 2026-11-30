@@ -19,16 +19,16 @@
         </div>
         } @else {
         <!-- Card 1: Total Sales -->
-        <app-metric-card [card]="totalSalesCard()" />
+        <app-metric-card class="metric-item" [card]="totalSalesCard()" />
 
         <!-- Card 2: Transactions -->
-        <app-metric-card [card]="transactionsCard()" />
+        <app-metric-card class="metric-item" [card]="transactionsCard()" />
 
         <!-- Card 3: Avg. Basket Value -->
-        <app-metric-card [card]="averageBasketCard()" />
+        <app-metric-card class="metric-item" [card]="averageBasketCard()" />
 
         <!-- Card 4: Avg Daily Sales -->
-        <app-metric-card [card]="avgDailySalesCard()" />
+        <app-metric-card class="metric-item" [card]="avgDailySalesCard()" />
         }
     </section>
 

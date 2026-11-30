@@ -57,25 +57,27 @@
         </app-trend-chart>
         }
 
-        <!-- Product Sales Chart -->
-        @if (productSalesLoading()) {
-        <div class="loading-error-container">
-            <app-loading message="Fetching records..." />
-        </div>
-        } @else {
-        <app-horizontal-bar-chart class="product-chart" [data]="productSalesData()" labelKey="product_name"
-            salesKey="total_Sales" (pageChange)="onPageChange($event)" />
-        }
+        <div class="charts-row">
+            <!-- Product Sales Chart -->
+            @if (productSalesLoading()) {
+            <div class="loading-error-container">
+                <app-loading message="Fetching records..." />
+            </div>
+            } @else {
+            <app-horizontal-bar-chart class="product-chart" [data]="productSalesData()" labelKey="product_name"
+                salesKey="total_Sales" (pageChange)="onPageChange($event)" />
+            }
 
-        <!-- Category Donut Chart -->
-        @if (salesCategoryLoading()) {
-        <div class="loading-error-container">
-            <app-loading message="Fetching records..." />
+            <!-- Category Donut Chart -->
+            @if (salesCategoryLoading()) {
+            <div class="loading-error-container">
+                <app-loading message="Fetching records..." />
+            </div>
+            } @else {
+            <app-donut-chart class="donut-chart" [data]="salesCategoryData()">
+            </app-donut-chart>
+            }
         </div>
-        } @else {
-        <app-donut-chart class="donut-chart" [data]="salesCategoryData()">
-        </app-donut-chart>
-        }
 
         <!-- Brand Sales Chart -->
         @if (brandSalesLoading()) {
