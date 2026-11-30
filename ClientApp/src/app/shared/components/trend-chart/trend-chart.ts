@@ -32,7 +32,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
   showControls = input<boolean>(true);
 
   // Updated type to include 'Yearly'
-  selectedViewMode: 'Daily' | 'Monthly' | 'Weekly' | 'Yearly' | 'StoreDaily' = 'Daily';
+  selectedViewMode: 'Daily' | 'Weekly' | 'Monthly' | 'Yearly' | 'StoreDaily' = 'Daily';
 
   private trendChart?: Chart;
   private viewInitialized = false;
@@ -51,6 +51,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
       }
 
       this.dailyData();
+      this.weeklyData();
       this.monthlyData();
       this.weeklyData();
       this.yearlyData();
@@ -72,7 +73,8 @@ export class TrendChart implements AfterViewInit, OnDestroy {
     this.trendChart?.destroy();
   }
 
-  setViewMode(mode: 'Daily' | 'Monthly' | 'Weekly' | 'Yearly'): void {
+  // Updated parameter type to allow 'Yearly'
+  setViewMode(mode: 'Daily' | 'Weekly' | 'Monthly' | 'Yearly'): void {
     this.selectedViewMode = mode;
     this.updateTrendChart();
   }
@@ -186,7 +188,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
       labels = data.map(item => item.year.toString());
       datasets = [{
         label: 'Yearly Revenue',
-        data: data.map(item => item.total_Revenue), // Change to item.total_Sales if preferred
+        data: data.map(item => item.total_Revenue),
         borderColor: '#8b5cf6',
         backgroundColor: 'rgba(139, 92, 246, 0.15)',
         borderWidth: 2,

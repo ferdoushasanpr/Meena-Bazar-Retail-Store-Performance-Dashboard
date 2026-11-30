@@ -8,6 +8,8 @@
             <p class="chart-subtitle">
                 {{ selectedViewMode === 'Daily'
                 ? 'Daily sales revenue over time'
+                : selectedViewMode === 'Weekly'
+                ? 'Weekly sales revenue over time'
                 : selectedViewMode === 'Monthly'
                 ? 'Monthly sales revenue over time'
                 : selectedViewMode === 'Yearly'
@@ -54,6 +56,8 @@
         <div class="legend-info">
             {{ selectedViewMode === 'Daily'
             ? dailyData().length + ' days of sales data'
+            : selectedViewMode === 'Weekly'
+            ? dailyData().length + ' weeks of sales data'
             : selectedViewMode === 'Monthly'
             ? monthlyData().length + ' months of sales data'
             : selectedViewMode === 'Yearly'
