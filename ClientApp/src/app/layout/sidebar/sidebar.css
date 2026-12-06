@@ -309,10 +309,6 @@
     cursor: pointer;
 }
 
-.sidebar-overlay {
-    display: none;
-}
-
 @media (min-width: 768px) and (max-width: 1023px) {
 
     .sidebar {
@@ -389,10 +385,6 @@
         box-shadow: none;
     }
 
-    .sidebar-overlay {
-        z-index: 1004;
-    }
-
     .sidebar.sidebar-open {
         transform: translateX(0);
         visibility: visible;
@@ -436,11 +428,6 @@
     .sidebar .mobile-close {
         display: block;
     }
-
-    .sidebar-overlay.visible {
-        opacity: 1;
-        visibility: visible;
-    }
 }
 
 @media (max-width: 360px) {
@@ -470,7 +457,6 @@
 @media (prefers-reduced-motion: reduce) {
 
     .sidebar,
-    .sidebar-overlay,
     .nav-item,
     .dropdown-arrow {
         transition: none;

@@ -5,10 +5,6 @@
     </button>
 </div>
 
-<!-- Mobile Overlay -->
-<div class="sidebar-overlay" [class.visible]="isSidebarOpen" (click)="closeSidebar()">
-</div>
-
 <aside class="sidebar" [class.sidebar-open]="isSidebarOpen" [class.sidebar-collapsed]="isCollapsed">
 
     <!-- Brand -->
@@ -82,7 +78,7 @@
     </nav>
 
     <!-- User Profile -->
-    <div class="user-profile" (click)="handleProfileModalOpen()">
+    <div class="user-profile" (click)="handleProfileModalOpen(); closeSidebar()">
         <div class="avatar">
             {{userInitials()}}
         </div>

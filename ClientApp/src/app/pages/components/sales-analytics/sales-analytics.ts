@@ -3,7 +3,6 @@ import { FormsModule } from '@angular/forms';
 import { PageHeader } from '../../../layout/page-header/page-header';
 import { MetricCard } from '../../../shared/components/metric-card/metric-card';
 import { TrendChart } from '../../../shared/components/trend-chart/trend-chart';
-import { VerticalBarChart } from '../../../shared/components/vertical-bar-chart/vertical-bar-chart';
 import { MetricCardProps } from '../../../core/models/props';
 import { SalesService } from '../../services/sales-service';
 import { Filter } from '../../shared/components/filter/filter';
@@ -38,7 +37,7 @@ export class SalesAnalytics {
 
   // Loading States
   salesKpiLoading = this.salesService.salesKpiLoading;
-  dailyStoreSalesLoading = this.salesService.dailyStoreSaleLoading;
+  dailyStoreSaleLoading = this.salesService.dailyStoreSaleLoading;
   filteredStoreCategorySalesLoading = this.salesService.filteredStoreCategorySalesLoading;
   paginatedSalesLoading = this.salesService.paginatedSalesLoading;
 

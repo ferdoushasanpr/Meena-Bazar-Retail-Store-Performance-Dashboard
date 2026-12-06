@@ -23,7 +23,7 @@
 
         <!-- LOGIN FORM -->
         @if (isLoginMode()) {
-        <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" class="auth-form">
+        <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" class="auth-form login-form">
             <div class="form-group">
                 <label for="loginEmail">Email Address</label>
                 <div class="input-wrapper">
@@ -68,7 +68,7 @@
 
         <!-- SIGNUP FORM -->
         @else {
-        <form [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()" class="auth-form">
+        <form [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()" class="auth-form signup-form">
             <div class="form-group">
                 <label for="signupName">Full Name</label>
                 <div class="input-wrapper">

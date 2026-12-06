@@ -14,7 +14,7 @@ export class Filter implements OnInit {
   private salesService = inject(SalesService);
 
   timeRanges = ['All', 'Today', 'Last 7 Days', 'Last 30 Days', 'Select Range'];
-  selectedTimeRange = 'All';
+  selectedTimeRange = signal<string>('All');
   isStoreFilter = input<boolean>(true);
   selectedStore = signal<string>('All Stores');
   storesArr = this.salesService.storesArr;
@@ -37,7 +37,7 @@ export class Filter implements OnInit {
   }
 
   setTimeRange(range: string): void {
-    this.selectedTimeRange = range;
+    this.selectedTimeRange.set(range);
 
     const endDate = new Date(this.currentDate);
     const startDate = new Date(this.currentDate);
@@ -67,7 +67,7 @@ export class Filter implements OnInit {
   }
 
   onCustomDateChange(): void {
-    if (this.selectedTimeRange === 'Select Range') {
+    if (this.selectedTimeRange() === 'Select Range') {
       this.onFilter(this.customStartDate(), this.customEndDate());
     }
   }
@@ -75,18 +75,18 @@ export class Filter implements OnInit {
   onStoreChange(storeId: string): void {
     this.selectedStore.set(storeId);
 
-    const endDate = this.selectedTimeRange === 'Select Range'
+    const endDate = this.selectedTimeRange() === 'Select Range'
       ? this.customEndDate()
       : formatDate(this.currentDate);
 
     let startDate: string;
 
-    if (this.selectedTimeRange === 'Select Range') {
+    if (this.selectedTimeRange() === 'Select Range') {
       startDate = this.customStartDate();
     } else {
       const start = new Date(this.currentDate);
 
-      switch (this.selectedTimeRange) {
+      switch (this.selectedTimeRange()) {
         case 'Today':
           start.setDate(start.getDate() - 1);
           break;
