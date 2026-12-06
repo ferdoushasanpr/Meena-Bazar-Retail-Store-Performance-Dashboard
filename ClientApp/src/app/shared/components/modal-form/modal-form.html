@@ -241,7 +241,7 @@
                     <div class="form-group">
                         <label for="update_user_name">User Name *</label>
                         <input id="update_user_name" type="text" formControlName="user_name" />
-                        @if (userForm.get('user_name')?.invalid && storeForm.get('user_name')?.touched) {
+                        @if (userForm.get('user_name')?.invalid && userForm.get('user_name')?.touched) {
                         <span class="error-msg">User name is required.</span>
                         }
                     </div>

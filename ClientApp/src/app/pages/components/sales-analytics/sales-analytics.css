@@ -79,6 +79,15 @@
     min-width: 0;
 }
 
+.charts-row>app-horizontal-bar-chart,
+.charts-row>app-donut-chart,
+.charts-row>.loading-error-container {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
 .product-chart,
 .donut-chart {
     display: block;
@@ -87,8 +96,7 @@
     max-width: 100%;
 }
 
-.charts-section>.loading-error-container,
-.charts-row>.loading-error-container {
+.charts-section>.loading-error-container {
     width: 100%;
     min-height: 300px;
     grid-column: 1 / -1;

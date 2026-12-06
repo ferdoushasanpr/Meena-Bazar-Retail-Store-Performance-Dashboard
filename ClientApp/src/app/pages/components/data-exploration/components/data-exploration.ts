@@ -13,7 +13,6 @@ import { OrderService } from '../services/order-service';
 import { TransactionService } from '../services/transaction-service';
 import { UserService } from '../../../services/user-service';
 import { AuthService } from '../../../../auth/services/auth-service';
-import { Loading } from '../../../../shared/components/loading/loading';
 import { ToastService } from '../../../services/toast-service';
 import { NotificationService } from '../../../services/notification-service';
 import { ErrorDisplay } from '../../../../shared/components/error-display/error-display';

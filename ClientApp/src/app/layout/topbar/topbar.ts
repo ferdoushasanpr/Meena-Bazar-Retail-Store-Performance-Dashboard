@@ -1,5 +1,5 @@
 import { TitleCasePipe } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { AuthService } from '../../auth/services/auth-service';
@@ -20,7 +20,11 @@ export class Topbar implements OnInit {
   // User Data
   authData = this.authService.authData;
 
-  username = signal<string | null>(this.authData()!.userName);
+  username = computed(() => {
+    const data = this.authData();
+    return data?.userName;
+  });
+
   pathSegments = signal<string[]>([]);
   isNotificationsOpen = signal<boolean>(false);
   notifications = this.notificationService.notifications;

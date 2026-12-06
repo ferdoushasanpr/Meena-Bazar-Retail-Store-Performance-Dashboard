@@ -12,15 +12,13 @@ export class VerticalBarChart {
   title = input<string>('Store Category Breakdown');
   subtitle = input<string>('Sales revenue by category');
 
-  data = input<(SalesCategoryData)[]>([]);
-
-  stores = input<string[]>([]);
+  data = input<SalesCategoryData[]>([]);
 
   maxSales = computed(() => {
     const list = this.data();
     if (!list.length) return 100;
     const max = Math.max(...list.map((item) => item.total_Sales));
-    return max > 0 ? max * 1.15 : 100; // 15% padding top
+    return max > 0 ? max * 1.15 : 100;
   });
 
   yAxisTicks = computed(() => {

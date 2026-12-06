@@ -53,9 +53,9 @@ export class ModalForm {
   transactionForm: FormGroup = this.fb.group({
     order_id: ['', [Validators.required]],
     product_id: ['', [Validators.required]],
-    quantity: [0, [Validators.required]],
-    unit_price: [0, [Validators.required]],
-    discount_amount: [0, [Validators.required]]
+    quantity: [0, [Validators.required, , Validators.min(1)]],
+    unit_price: [0, [Validators.required, , Validators.min(0)]],
+    discount_amount: [0, [Validators.required, , Validators.min(0)]]
   });
 
   userForm: FormGroup = this.fb.group({
@@ -136,7 +136,7 @@ export class ModalForm {
     if (form.valid) {
       this.saveData.emit({
         type,
-        id: this.initialData()[type === 'Transaction' ? 'order_item_id' : `${type.toLowerCase()}_id`],
+        id: this.initialData()?.[type === 'Transaction' ? 'order_item_id' : `${type.toLowerCase()}_id`],
         data: form.value
       });
     } else {

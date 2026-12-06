@@ -6,13 +6,13 @@
                 Sales Performance Trend
             </h2>
             <p class="chart-subtitle">
-                {{ selectedViewMode === 'Daily'
+                {{ selectedViewMode() === 'Daily'
                 ? 'Daily sales revenue over time'
-                : selectedViewMode === 'Weekly'
+                : selectedViewMode() === 'Weekly'
                 ? 'Weekly sales revenue over time'
-                : selectedViewMode === 'Monthly'
+                : selectedViewMode() === 'Monthly'
                 ? 'Monthly sales revenue over time'
-                : selectedViewMode === 'Yearly'
+                : selectedViewMode() === 'Yearly'
                 ? 'Yearly sales revenue over time'
                 : 'Daily sales breakdown by store' }}
             </p>
@@ -22,22 +22,22 @@
         @if (showControls()) {
         <div class="chart-controls">
             <div class="toggle-group">
-                <button type="button" class="toggle-btn" [class.active]="selectedViewMode === 'Daily'"
+                <button type="button" class="toggle-btn" [class.active]="selectedViewMode() === 'Daily'"
                     (click)="setViewMode('Daily')">
                     Daily
                 </button>
 
-                <button type="button" class="toggle-btn" [class.active]="selectedViewMode === 'Weekly'"
+                <button type="button" class="toggle-btn" [class.active]="selectedViewMode() === 'Weekly'"
                     (click)="setViewMode('Weekly')">
                     Weekly
                 </button>
 
-                <button type="button" class="toggle-btn" [class.active]="selectedViewMode === 'Monthly'"
+                <button type="button" class="toggle-btn" [class.active]="selectedViewMode() === 'Monthly'"
                     (click)="setViewMode('Monthly')">
                     Monthly
                 </button>
 
-                <button type="button" class="toggle-btn" [class.active]="selectedViewMode === 'Yearly'"
+                <button type="button" class="toggle-btn" [class.active]="selectedViewMode() === 'Yearly'"
                     (click)="setViewMode('Yearly')">
                     Yearly
                 </button>
@@ -54,13 +54,13 @@
     <!-- Chart Footer -->
     <div class="chart-legend-footer">
         <div class="legend-info">
-            {{ selectedViewMode === 'Daily'
+            {{ selectedViewMode() === 'Daily'
             ? dailyData().length + ' days of sales data'
-            : selectedViewMode === 'Weekly'
+            : selectedViewMode() === 'Weekly'
             ? dailyData().length + ' weeks of sales data'
-            : selectedViewMode === 'Monthly'
+            : selectedViewMode() === 'Monthly'
             ? monthlyData().length + ' months of sales data'
-            : selectedViewMode === 'Yearly'
+            : selectedViewMode() === 'Yearly'
             ? yearlyData().length + ' years of sales data'
             : dailyStoreData().length + ' store records' }}
         </div>

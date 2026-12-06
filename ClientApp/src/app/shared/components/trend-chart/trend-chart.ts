@@ -5,7 +5,8 @@ import {
   ViewChild,
   AfterViewInit,
   OnDestroy,
-  effect
+  effect,
+  signal
 } from '@angular/core';
 
 import { Chart, registerables } from 'chart.js';
@@ -27,12 +28,11 @@ export class TrendChart implements AfterViewInit, OnDestroy {
   dailyData = input<DailySalesData[]>([]);
   weeklyData = input<WeeklySalesData[]>([]);
   monthlyData = input<MonthlySalesData[]>([]);
-  yearlyData = input<YearlySalesData[]>([]); // Added yearly input
+  yearlyData = input<YearlySalesData[]>([]);
   dailyStoreData = input<DailyStoreSalesData[]>([]);
   showControls = input<boolean>(true);
 
-  // Updated type to include 'Yearly'
-  selectedViewMode: 'Daily' | 'Weekly' | 'Monthly' | 'Yearly' | 'StoreDaily' = 'Daily';
+  selectedViewMode = signal<'Daily' | 'Weekly' | 'Monthly' | 'Yearly' | 'StoreDaily'>('Daily');
 
   private trendChart?: Chart;
   private viewInitialized = false;
@@ -47,7 +47,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
       const controlsEnabled = this.showControls();
 
       if (!controlsEnabled && hasStoreData) {
-        this.selectedViewMode = 'StoreDaily';
+        this.selectedViewMode.set('StoreDaily');
       }
 
       this.dailyData();
@@ -75,7 +75,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
 
   // Updated parameter type to allow 'Yearly'
   setViewMode(mode: 'Daily' | 'Weekly' | 'Monthly' | 'Yearly'): void {
-    this.selectedViewMode = mode;
+    this.selectedViewMode.set(mode);
     this.updateTrendChart();
   }
 
@@ -140,7 +140,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
     const formatDate = (dateStr: string) =>
       new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: '2-digit' });
 
-    if (this.selectedViewMode === 'Daily') {
+    if (this.selectedViewMode() === 'Daily') {
       const data = this.dailyData();
       labels = data.map(item => formatDate(item.salesDate));
       datasets = [{
@@ -153,7 +153,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
         tension: 0.3,
         pointRadius: 3
       }];
-    } else if (this.selectedViewMode === 'Weekly') {
+    } else if (this.selectedViewMode() === 'Weekly') {
       const data = this.weeklyData();
       labels = data.map(item => formatDate(item.weekStartDate));
       datasets = [{
@@ -166,7 +166,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
         tension: 0.3,
         pointRadius: 3
       }];
-    } else if (this.selectedViewMode === 'Monthly') {
+    } else if (this.selectedViewMode() === 'Monthly') {
       const data = this.monthlyData();
       const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       labels = data.map(item => {
@@ -183,7 +183,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
         tension: 0.3,
         pointRadius: 3
       }];
-    } else if (this.selectedViewMode === 'Yearly') {
+    } else if (this.selectedViewMode() === 'Yearly') {
       const data = this.yearlyData();
       labels = data.map(item => item.year.toString());
       datasets = [{
@@ -196,7 +196,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
         tension: 0.3,
         pointRadius: 4
       }];
-    } else if (this.selectedViewMode === 'StoreDaily') {
+    } else if (this.selectedViewMode() === 'StoreDaily') {
       const data = this.dailyStoreData();
       const uniqueDates = Array.from(new Set(data.map(item => item.salesDate))).sort();
       labels = uniqueDates.map(date => formatDate(date));
@@ -235,7 +235,7 @@ export class TrendChart implements AfterViewInit, OnDestroy {
     this.trendChart.data.datasets = datasets;
 
     if (this.trendChart.options.plugins?.legend) {
-      this.trendChart.options.plugins.legend.display = (this.selectedViewMode === 'StoreDaily');
+      this.trendChart.options.plugins.legend.display = (this.selectedViewMode() === 'StoreDaily');
     }
 
     this.trendChart.update();

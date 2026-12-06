@@ -12,10 +12,35 @@ describe('Loading', () => {
 
     fixture = TestBed.createComponent(Loading);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+
+    fixture.componentRef.setInput('message', 'Loading data...');
+    fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('should create the component', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should display the default loading message', () => {
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.loading-text')?.textContent.trim()).toContain('Loading data...');
+  });
+
+  it('should display a custom loading message', () => {
+    fixture.componentRef.setInput('message', 'Loading component...');
+
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.querySelector('.loading-text')?.textContent.trim()).toContain('Loading component...');
+  });
+
+  it('should not display loading when the message is not available', () => {
+    fixture.componentRef.setInput('message', '');
+
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.querySelector('.loading-text')).toBeNull();
   });
 });

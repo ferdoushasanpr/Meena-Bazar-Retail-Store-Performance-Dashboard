@@ -23,8 +23,7 @@
 }
 
 .menu-trigger,
-.mobile-close,
-.collapse-btn {
+.mobile-close {
     border: none;
     background: transparent;
     color: #cbd5e1;
@@ -70,19 +69,17 @@
     width: 36px;
     height: 36px;
     min-width: 36px;
-
-    background: #121c2d;
-    border: 1px solid #1c2a42;
+    background: #ffd027;
+    border: 1px solid #5c4b00;
     border-radius: 10px;
-
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .logo-icon {
-    color: #3b82f6;
-    font-size: 16px;
+    color: #ff2d2d;
+    font-size: 18px;
 }
 
 .brand-name {
@@ -93,9 +90,11 @@
     white-space: nowrap;
 }
 
-.collapse-btn {
-    margin-left: auto;
-    font-size: 14px;
+.brand-name p {
+    margin: 3px 0 0;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-weight: 400;
 }
 
 .mobile-close {
@@ -310,14 +309,6 @@
     cursor: pointer;
 }
 
-.sidebar-collapsed .collapse-btn {
-    display: none;
-}
-
-.sidebar-overlay {
-    display: none;
-}
-
 @media (min-width: 768px) and (max-width: 1023px) {
 
     .sidebar {
@@ -353,10 +344,6 @@
         padding-left: 0;
         padding-right: 0;
         cursor: pointer;
-    }
-
-    .sidebar .collapse-btn {
-        display: none;
     }
 }
 
@@ -396,10 +383,6 @@
             visibility 0.3s ease;
 
         box-shadow: none;
-    }
-
-    .sidebar-overlay {
-        z-index: 1004;
     }
 
     .sidebar.sidebar-open {
@@ -442,17 +425,8 @@
         justify-content: flex-start;
     }
 
-    .sidebar .collapse-btn {
-        display: none;
-    }
-
     .sidebar .mobile-close {
         display: block;
-    }
-
-    .sidebar-overlay.visible {
-        opacity: 1;
-        visibility: visible;
     }
 }
 
@@ -483,7 +457,6 @@
 @media (prefers-reduced-motion: reduce) {
 
     .sidebar,
-    .sidebar-overlay,
     .nav-item,
     .dropdown-arrow {
         transition: none;
