@@ -44,7 +44,7 @@ export class CustomerService {
         });
     }
 
-    loadCustomerData(pageNumber: number, pageSize?: number) {
+    loadCustomerData(pageNumber: number, pageSize: number = 10) {
         this.componentDataLoading.set(true);
         this.componentDataError.set(null);
         this.operationsService.getCustomersData(pageNumber, pageSize).subscribe({
