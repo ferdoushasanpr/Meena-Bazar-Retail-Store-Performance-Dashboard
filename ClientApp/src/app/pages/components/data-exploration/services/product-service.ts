@@ -44,7 +44,7 @@ export class ProductService {
         });
     }
 
-    loadProductData(pageNumber: number, pageSize?: number) {
+    loadProductData(pageNumber: number, pageSize: number = 10) {
         this.componentDataLoading.set(true);
         this.componentDataError.set(null);
         this.operationsService.getProductsData(pageNumber, pageSize).subscribe({
