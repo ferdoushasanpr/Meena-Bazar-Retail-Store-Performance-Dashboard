@@ -40,7 +40,7 @@ export class OrderService {
         });
     }
 
-    loadOrderData(pageNumber: number, pageSize?: number) {
+    loadOrderData(pageNumber: number, pageSize: number = 10) {
         this.componentDataLoading.set(true);
         this.componentDataError.set(null);
         this.operationsService.getOrdersData(pageNumber, pageSize).subscribe({
