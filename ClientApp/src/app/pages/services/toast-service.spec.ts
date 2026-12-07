@@ -29,22 +29,22 @@ describe('ToastService', () => {
   });
 
   describe('Testing Success', () => {
-    it('should call showSuccess', () => {
+    it('should call toastr.success', () => {
       service.showSuccess('Added', 'Successfully added the item.');
       expect(mockToastr.success).toHaveBeenCalledWith('Added', 'Successfully added the item.');
     });
 
-    it('should not call showSuccess when title is empty', () => {
+    it('should not call toastr.success when title is empty', () => {
       service.showSuccess('', 'Successfully added the item.');
       expect(mockToastr.success).not.toHaveBeenCalledWith('', 'Successfully added the item.');
     });
 
-    it('should not call showSuccess when message is empty', () => {
+    it('should not call toastr.success when message is empty', () => {
       service.showSuccess('Added', '');
       expect(mockToastr.success).not.toHaveBeenCalledWith('Added', '');
     });
 
-    it('should not call showSuccess when title and message are empty', () => {
+    it('should not call toastr.success when title and message are empty', () => {
       service.showSuccess('', '');
       expect(mockToastr.success).not.toHaveBeenCalledWith('', '');
     });
@@ -61,22 +61,22 @@ describe('ToastService', () => {
   });
 
   describe('Testing Error', () => {
-    it('should call showError', () => {
+    it('should call toastr.error', () => {
       service.showError('Error', 'Something went wrong.');
       expect(mockToastr.error).toHaveBeenCalledWith('Error 😂', 'Something went wrong.');
     });
 
-    it('should not call showError when title is empty', () => {
+    it('should not call toastr.error when title is empty', () => {
       service.showError('', 'Something went wrong.');
       expect(mockToastr.error).not.toHaveBeenCalledWith('', 'Something went wrong.');
     });
 
-    it('should not call showError when message is empty', () => {
+    it('should not call toastr.error when message is empty', () => {
       service.showError('Error', '');
       expect(mockToastr.error).not.toHaveBeenCalledWith('Error 😂', '');
     });
 
-    it('should not call showError when title and message are empty', () => {
+    it('should not call toastr.error when title and message are empty', () => {
       service.showError('Error', 'Something went wrong.');
       expect(mockToastr.error).not.toHaveBeenCalledWith('', '');
     });

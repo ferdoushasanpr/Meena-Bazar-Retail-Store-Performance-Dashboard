@@ -71,7 +71,7 @@ describe('NotificationService', () => {
     expect(service.notificationsDataLoading()).toBe(false);
   });
 
-  it('should call addNotification', () => {
+  it('should call addNotificationData', () => {
     const notification: NotificationData = {
       user_id: '3',
       message: 'deleted a item',
@@ -83,7 +83,7 @@ describe('NotificationService', () => {
     expect(mockOperationsService.addNotificationData).toHaveBeenCalledWith(notification);
   });
 
-  it('should call markAsReadNotification', () => {
+  it('should call updateNotificationData', () => {
     service.markAsReadNotification('1', mockNotifications[0]);
 
     expect(mockOperationsService.updateNotificationData).toHaveBeenCalledWith('1', mockNotifications[0]);
