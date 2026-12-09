@@ -7,7 +7,8 @@ using Server.Hubs;
 using Server.Interfaces;
 using Server.Models;
 
-class NotificationService : INotificationService
+namespace Server.Services;
+public class NotificationService : INotificationService
 {
     private readonly ApplicationDbContext _context;
     private readonly IHubContext<NotificationHub> _hubContext;
