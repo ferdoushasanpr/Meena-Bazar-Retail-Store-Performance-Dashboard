@@ -19,12 +19,8 @@ public class CustomerServiceTest
         _customerService = new CustomerService(_context);
     }
 
-    [Test]
-    public async Task GetAllCustomersAsync_ReturnsAllCustomers()
-    {
-        var customers = new List<Customer>
-        {
-          new Customer
+    private List<Customer> CreateSampleCustomers() => [
+        new Customer
         {
             customer_id = "CUST00001",
             first_name = "Rahim",
@@ -59,8 +55,12 @@ public class CustomerServiceTest
             loyalty_tier = "Bronze",
             customer_segment = "New Customer"
         }
-        };
+    ];
 
+    [Test]
+    public async Task GetAllCustomersAsync_ReturnsAllCustomers()
+    {
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
@@ -78,33 +78,7 @@ public class CustomerServiceTest
     [Test]
     public async Task GetCustomerByIdAsync_ExistingId_ReturnsCustomer()
     {
-        var customers = new List<Customer>
-        {
-          new Customer
-        {
-            customer_id = "CUST00001",
-            first_name = "Rahim",
-            last_name = "Ahmed",
-            email = "rahim@gmail.com",
-            city = "Dhaka",
-            signup_date = new DateTime(2025, 1, 10),
-            loyalty_tier = "Gold",
-            customer_segment = "Premium"
-        },
-
-        new Customer
-        {
-            customer_id = "CUST00002",
-            first_name = "Karim",
-            last_name = "Hasan",
-            email = "karim@gmail.com",
-            city = "Chattogram",
-            signup_date = new DateTime(2025, 2, 15),
-            loyalty_tier = "Silver",
-            customer_segment = "Budget-conscious"
-        }
-        };
-
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
@@ -122,37 +96,11 @@ public class CustomerServiceTest
     [Test]
     public async Task GetCustomerByIdAsync_NoMatchingId_ReturnsNull()
     {
-        var customers = new List<Customer>
-        {
-          new Customer
-        {
-            customer_id = "CUST00001",
-            first_name = "Rahim",
-            last_name = "Ahmed",
-            email = "rahim@gmail.com",
-            city = "Dhaka",
-            signup_date = new DateTime(2025, 1, 10),
-            loyalty_tier = "Gold",
-            customer_segment = "Premium"
-        },
-
-        new Customer
-        {
-            customer_id = "CUST00002",
-            first_name = "Karim",
-            last_name = "Hasan",
-            email = "karim@gmail.com",
-            city = "Chattogram",
-            signup_date = new DateTime(2025, 2, 15),
-            loyalty_tier = "Silver",
-            customer_segment = "Budget-conscious"
-        }
-        };
-
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
-        var result = await _customerService.GetCustomerByIdAsync("CUST00003");
+        var result = await _customerService.GetCustomerByIdAsync("CUST00099");
 
         Assert.That(result, Is.Null);
     }
@@ -161,45 +109,7 @@ public class CustomerServiceTest
     [Test]
     public async Task SearchCustomersAsync_ReturnsAllCustomers_WithSearchTerm()
     {
-        var customers = new List<Customer>
-        {
-          new Customer
-        {
-            customer_id = "CUST00001",
-            first_name = "Rahim",
-            last_name = "Ahmed",
-            email = "rahim@gmail.com",
-            city = "Dhaka",
-            signup_date = new DateTime(2025, 1, 10),
-            loyalty_tier = "Gold",
-            customer_segment = "Premium"
-        },
-
-        new Customer
-        {
-            customer_id = "CUST00002",
-            first_name = "Karim",
-            last_name = "Hasan",
-            email = "karim@gmail.com",
-            city = "Chattogram",
-            signup_date = new DateTime(2025, 2, 15),
-            loyalty_tier = "Silver",
-            customer_segment = "Budget-conscious"
-        },
-
-        new Customer
-        {
-            customer_id = "CUST00003",
-            first_name = "Nusrat",
-            last_name = "Jahan",
-            email = "nusrat@gmail.com",
-            city = "Dhaka",
-            signup_date = new DateTime(2025, 3, 20),
-            loyalty_tier = "Bronze",
-            customer_segment = "New Customer"
-        }
-        };
-
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
@@ -216,45 +126,7 @@ public class CustomerServiceTest
     [Test]
     public async Task SearchCustomersAsync_EmptySearchTerm_ReturnsAllCustomers()
     {
-        var customers = new List<Customer>
-        {
-          new Customer
-        {
-            customer_id = "CUST00001",
-            first_name = "Rahim",
-            last_name = "Ahmed",
-            email = "rahim@gmail.com",
-            city = "Dhaka",
-            signup_date = new DateTime(2025, 1, 10),
-            loyalty_tier = "Gold",
-            customer_segment = "Premium"
-        },
-
-        new Customer
-        {
-            customer_id = "CUST00002",
-            first_name = "Karim",
-            last_name = "Hasan",
-            email = "karim@gmail.com",
-            city = "Chattogram",
-            signup_date = new DateTime(2025, 2, 15),
-            loyalty_tier = "Silver",
-            customer_segment = "Budget-conscious"
-        },
-
-        new Customer
-        {
-            customer_id = "CUST00003",
-            first_name = "Nusrat",
-            last_name = "Jahan",
-            email = "nusrat@gmail.com",
-            city = "Dhaka",
-            signup_date = new DateTime(2025, 3, 20),
-            loyalty_tier = "Bronze",
-            customer_segment = "New Customer"
-        }
-        };
-
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
@@ -268,45 +140,7 @@ public class CustomerServiceTest
     [Test]
     public async Task SearchCustomersAsync_NoMatchingSearchTerm_ReturnsEmpty()
     {
-        var customers = new List<Customer>
-        {
-          new Customer
-            {
-                customer_id = "CUST00001",
-                first_name = "Rahim",
-                last_name = "Ahmed",
-                email = "rahim@gmail.com",
-                city = "Dhaka",
-                signup_date = new DateTime(2025, 1, 10),
-                loyalty_tier = "Gold",
-                customer_segment = "Premium"
-            },
-
-            new Customer
-            {
-                customer_id = "CUST00002",
-                first_name = "Karim",
-                last_name = "Hasan",
-                email = "karim@gmail.com",
-                city = "Chattogram",
-                signup_date = new DateTime(2025, 2, 15),
-                loyalty_tier = "Silver",
-                customer_segment = "Budget-conscious"
-            },
-
-            new Customer
-            {
-                customer_id = "CUST00003",
-                first_name = "Nusrat",
-                last_name = "Jahan",
-                email = "nusrat@gmail.com",
-                city = "Dhaka",
-                signup_date = new DateTime(2025, 3, 20),
-                loyalty_tier = "Bronze",
-                customer_segment = "New Customer"
-            }
-        };
-
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
@@ -345,21 +179,7 @@ public class CustomerServiceTest
     [Test]
     public async Task UpdateCustomerAsync_ReturnsUpdatedCustomer()
     {
-        var customers = new List<Customer>
-        {
-          new Customer
-            {
-                customer_id = "CUST00001",
-                first_name = "Rahim",
-                last_name = "Ahmed",
-                email = "rahim@gmail.com",
-                city = "Dhaka",
-                signup_date = new DateTime(2025, 1, 10),
-                loyalty_tier = "Gold",
-                customer_segment = "Premium"
-            }
-        };
-
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
@@ -392,27 +212,13 @@ public class CustomerServiceTest
     [Test]
     public async Task UpdateCustomerAsync_NoExistingId_ReturnsFalse()
     {
-        var customers = new List<Customer>
-        {
-          new Customer
-            {
-                customer_id = "CUST00001",
-                first_name = "Rahim",
-                last_name = "Ahmed",
-                email = "rahim@gmail.com",
-                city = "Dhaka",
-                signup_date = new DateTime(2025, 1, 10),
-                loyalty_tier = "Gold",
-                customer_segment = "Premium"
-            }
-        };
-
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
         var updatedCustomer = new Customer
         {
-            customer_id = "CUST00002",
+            customer_id = "CUST00099",
             first_name = "Rahim",
             last_name = "Rahman",
             email = "rahim@gmail.com",
@@ -431,33 +237,7 @@ public class CustomerServiceTest
     [Test]
     public async Task DeleteCustomerAsync_RemovesCustomer()
     {
-        var customers = new List<Customer>
-        {
-          new Customer
-            {
-                customer_id = "CUST00001",
-                first_name = "Rahim",
-                last_name = "Ahmed",
-                email = "rahim@gmail.com",
-                city = "Dhaka",
-                signup_date = new DateTime(2025, 1, 10),
-                loyalty_tier = "Gold",
-                customer_segment = "Premium"
-            },
-
-            new Customer
-            {
-                customer_id = "CUST00002",
-                first_name = "Karim",
-                last_name = "Hasan",
-                email = "karim@gmail.com",
-                city = "Chattogram",
-                signup_date = new DateTime(2025, 2, 15),
-                loyalty_tier = "Silver",
-                customer_segment = "Budget-conscious"
-            }
-        };
-
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
@@ -473,25 +253,11 @@ public class CustomerServiceTest
     [Test]
     public async Task DeleteCustomerAsync_NonExistingStore_ReturnsFalse()
     {
-        var customers = new List<Customer>
-        {
-          new Customer
-            {
-                customer_id = "CUST00001",
-                first_name = "Rahim",
-                last_name = "Ahmed",
-                email = "rahim@gmail.com",
-                city = "Dhaka",
-                signup_date = new DateTime(2025, 1, 10),
-                loyalty_tier = "Gold",
-                customer_segment = "Premium"
-            }
-        };
-
+        var customers = CreateSampleCustomers();
         await _context.DemoCustomers.AddRangeAsync(customers);
         await _context.SaveChangesAsync();
 
-        var result = await _customerService.DeleteCustomerAsync("CUST00002");
+        var result = await _customerService.DeleteCustomerAsync("CUST00099");
 
         Assert.That(result, Is.False);
     }

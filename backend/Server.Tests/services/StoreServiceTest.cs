@@ -23,12 +23,8 @@ public class StoreServiceTest
         _storeService = new StoreService(_context);
     }
 
-    [Test]
-    public async Task GetAllStoresAsync_ReturnsAllStores()
-    {
-        var stores = new List<Store>
-        {
-            new Store
+    private List<Store> CreateSampleStores() => [
+        new Store
             {
                 store_id = "ST001",
                 store_name = "Meena Bazar Dhanmondi",
@@ -48,8 +44,12 @@ public class StoreServiceTest
                 store_name = "Meena Bazar Chattogram",
                 city = "Chattogram"
             }
-        };
+    ];
 
+    [Test]
+    public async Task GetAllStoresAsync_ReturnsAllStores()
+    {
+        var stores = CreateSampleStores();
         await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
 
@@ -63,30 +63,7 @@ public class StoreServiceTest
     [Test]
     public async Task GetPaginatedStoresAsync_ReturnsAllPaginatedStores()
     {
-        var stores = new List<Store>
-        {
-            new Store
-            {
-                store_id = "ST001",
-                store_name = "Meena Bazar Dhanmondi",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST002",
-                store_name = "Meena Bazar Gulshan",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST003",
-                store_name = "Meena Bazar Chattogram",
-                city = "Chattogram"
-            }
-        };
-
+        var stores = CreateSampleStores();
         await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
 
@@ -102,14 +79,8 @@ public class StoreServiceTest
     [Test]
     public async Task GetStoreByIdAsync_ExistingId_ReturnsStore()
     {
-        var store = new Store
-        {
-            store_id = "ST001",
-            store_name = "Meena Bazar Dhanmondi",
-            city = "Dhaka"
-        };
-
-        await _context.DemoStores.AddAsync(store);
+        var stores = CreateSampleStores();
+        await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
 
         var result = await _storeService.GetStoreByIdAsync("ST001");
@@ -124,6 +95,10 @@ public class StoreServiceTest
     [Test]
     public async Task GetStoreByIdAsync_NonExistingId_ReturnsNull()
     {
+        var stores = CreateSampleStores();
+        await _context.DemoStores.AddRangeAsync(stores);
+        await _context.SaveChangesAsync();
+
         var result = await _storeService.GetStoreByIdAsync("ST999");
 
         Assert.That(result, Is.Null);
@@ -133,30 +108,7 @@ public class StoreServiceTest
     [Test]
     public async Task SearchStoresAsync_ReturnsAllStores_WithSearchTerm()
     {
-        var stores = new List<Store>
-        {
-            new Store
-            {
-                store_id = "ST001",
-                store_name = "Meena Bazar Dhanmondi",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST002",
-                store_name = "Meena Bazar Gulshan",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST003",
-                store_name = "Meena Bazar Chattogram",
-                city = "Chattogram"
-            }
-        };
-
+        var stores = CreateSampleStores();
         await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
 
@@ -173,30 +125,7 @@ public class StoreServiceTest
     [Test]
     public async Task SearchStoresAsync_EmptySearchTerm_ReturnsAllStores()
     {
-        var stores = new List<Store>
-        {
-            new Store
-            {
-                store_id = "ST001",
-                store_name = "Meena Bazar Dhanmondi",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST002",
-                store_name = "Meena Bazar Gulshan",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST003",
-                store_name = "Meena Bazar Chattogram",
-                city = "Chattogram"
-            }
-        };
-
+        var stores = CreateSampleStores();
         await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
 
@@ -210,30 +139,7 @@ public class StoreServiceTest
     [Test]
     public async Task SearchStoresAsync_NoMatchingStore_ReturnsEmptyResult()
     {
-        var stores = new List<Store>
-        {
-            new Store
-            {
-                store_id = "ST001",
-                store_name = "Meena Bazar Dhanmondi",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST002",
-                store_name = "Meena Bazar Gulshan",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST003",
-                store_name = "Meena Bazar Chattogram",
-                city = "Chattogram"
-            }
-        };
-
+        var stores = CreateSampleStores();
         await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
 
@@ -270,26 +176,9 @@ public class StoreServiceTest
     [Test]
     public async Task UpdateStoreAsync_ReturnsUpdatedStore()
     {
-        var stores = new List<Store>
-        {
-            new Store
-            {
-                store_id = "ST001",
-                store_name = "Meena Bazar Dhanmondi",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST002",
-                store_name = "Meena Bazar Gulshan",
-                city = "Dhaka"
-            }
-        };
-
+        var stores = CreateSampleStores();
         await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
-
 
         var updatedStore = new Store
         {
@@ -315,23 +204,13 @@ public class StoreServiceTest
     [Test]
     public async Task UpdateStoreAsync_NonExistingStore_ReturnsFalse()
     {
-        var stores = new List<Store>
-        {
-            new Store
-            {
-                store_id = "ST001",
-                store_name = "Meena Bazar Dhanmondi",
-                city = "Dhaka"
-            }
-        };
-
+        var stores = CreateSampleStores();
         await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
 
-
         var updatedStore = new Store
         {
-            store_id = "ST002",
+            store_id = "ST999",
             store_name = "Meena Bazar Dhanmondi",
             city = "Chattogram"
         };
@@ -345,23 +224,7 @@ public class StoreServiceTest
     [Test]
     public async Task DeleteStoreAsync_RemoveExistingStore()
     {
-        var stores = new List<Store>
-        {
-            new Store
-            {
-                store_id = "ST001",
-                store_name = "Meena Bazar Dhanmondi",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST002",
-                store_name = "Meena Bazar Gulshan",
-                city = "Dhaka"
-            }
-        };
-
+        var stores = CreateSampleStores();
         await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
 
@@ -378,27 +241,11 @@ public class StoreServiceTest
     [Test]
     public async Task DeleteStoreAsync_NonExistingStore_ReturnsFalse()
     {
-        var stores = new List<Store>
-        {
-            new Store
-            {
-                store_id = "ST001",
-                store_name = "Meena Bazar Dhanmondi",
-                city = "Dhaka"
-            },
-
-            new Store
-            {
-                store_id = "ST002",
-                store_name = "Meena Bazar Gulshan",
-                city = "Dhaka"
-            }
-        };
-
+        var stores = CreateSampleStores();
         await _context.DemoStores.AddRangeAsync(stores);
         await _context.SaveChangesAsync();
 
-        var result = await _storeService.DeleteStoreAsync("ST003");
+        var result = await _storeService.DeleteStoreAsync("ST999");
 
         Assert.That(result, Is.False);
     }
