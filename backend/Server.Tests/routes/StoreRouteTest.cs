@@ -10,6 +10,8 @@ using Server.Interfaces;
 using Server.Models;
 using Server.Tests;
 
+namespace Server.Tests.Routes;
+
 [TestFixture]
 public class StoreRouteTest
 {
