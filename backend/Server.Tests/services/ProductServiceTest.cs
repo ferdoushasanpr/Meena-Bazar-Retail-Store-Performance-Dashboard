@@ -3,6 +3,8 @@ using Server.Data;
 using Server.Models;
 using Server.Services;
 
+namespace Server.Tests.Services;
+
 [TestFixture]
 public class ProductServiceTest
 {
