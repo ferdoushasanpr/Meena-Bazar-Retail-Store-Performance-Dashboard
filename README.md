@@ -8,6 +8,12 @@ The repository consists of three main components:
 - `backend/` — ASP.NET Core Minimal API (`backend/Server/`) on .NET 10 with EF Core, JWT authentication, SignalR, and an NUnit test project (`backend/Server.Tests/`).
 - `demo_database/` — SQL Server database backup (`RetailStoreDB.bak`), schema and KPI SQL scripts, and an entity relationship diagram.
 
+## 🚀 Live Demo
+
+Explore the deployed Meena Bazar Retail Store Performance Dashboard:
+
+🔗 **[View Live Application](https://bejewelled-tanuki-6f32cd.netlify.app/)**
+
 ## Table of Contents
 
 - [Project Overview](#project-overview)
