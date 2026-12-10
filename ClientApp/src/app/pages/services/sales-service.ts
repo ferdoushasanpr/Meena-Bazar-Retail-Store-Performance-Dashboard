@@ -109,7 +109,10 @@ export class SalesService {
                 this.entityCountData.set(response);
                 this.entityCountLoading.set(false);
             },
-            error: (error) => { console.error(error) }
+            error: (error) => {
+                this.entityCountError.set('Unable to load data. Please try again.');
+                this.entityCountLoading.set(false);
+            }
         });
     }
 
